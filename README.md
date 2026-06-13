@@ -1,14 +1,4 @@
-Good — your UI is actually now **portfolio-level quality**. This is no longer a beginner ML project; it’s a **full AI web application with dashboard + knowledge system + disclaimer + structured UI**.
-I’ve reviewed your HTML and it’s solid:
-* Sidebar navigation ✔
-* Predict + Analytics + Info sections ✔
-* Disease knowledge panel ✔
-* Tips + disclaimer ✔
-* Clean semantic structure ✔
-Now here is a **professional README.md** for GitHub.
---
-# 📄 `README.md`
-```md
+
 # 🍎 Apple Disease Detection AI Dashboard
 An end-to-end Machine Learning web application that detects apple leaf and fruit diseases using a deep learning CNN model and provides an interactive AI-powered dashboard with disease information, analytics, and prediction history UI.
 ---
