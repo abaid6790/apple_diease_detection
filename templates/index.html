@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Apple Disease AI Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <!-- ==========================
+         SIDEBAR
+    =========================== -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🍎 Apple AI</h2>
+            <p>Disease Detection Dashboard</p>
+        </div>
+        <nav>
+            <button class="nav-btn active-btn"
+                    onclick="showTab('predict', this)">
+                🔍 Predict
+            </button>
+            <button class="nav-btn"
+                    onclick="showTab('analytics', this)">
+                📈 Analytics
+            </button>
+            <button class="nav-btn"
+                    onclick="showTab('info', this)">
+                📚 Disease Info
+            </button>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <section id="predict"
+                 class="tab active">
+            <div class="header">
+                <h1>
+                    🍎 Apple Disease Detection
+                </h1>
+                <p>
+                    Upload an apple image and let the AI model identify diseases instantly.
+                </p>
+            </div>
+            {% if error %}
+            <div class="error-card">
+                {{ error }}
+            </div>
+            {% endif %}
+            <div class="upload-card">
+                <form method="POST"
+                      enctype="multipart/form-data">
+                    <label>
+                        Select Apple Image
+                    </label>
+                    <input type="file"
+                           name="image"
+                           accept="image/*"
+                           required>
+                    <button type="submit">
+                        🚀 Predict Disease
+                    </button>
+                </form>
+            </div>
+            {% if prediction %}
+            <div class="result-card">
+                <h2>
+                    Prediction:
+                    {{ prediction }}
+                </h2>
+                {% if image_path %}
+                <img src="{{ image_path }}"
+                     class="result-image"
+                     alt="Uploaded Image">
+                {% endif %}
+                <div class="progress-container">
+                    <div class="progress-bar"
+                         style="width: {{ confidence }}%;">
+                    </div>
+                </div>
+                <p class="confidence">
+                    Confidence:
+                    {{ confidence }}%
+                </p>
+            </div>
+            {% endif %}
+            <!-- Tips -->
+            <div class="tips-card">
+                <h3>
+                    💡 Tips for Better Predictions
+                </h3>
+                <ul>
+                    <li>
+                        Use clear, high-quality images.
+                    </li>
+                    <li>
+                        Capture the diseased area closely.
+                    </li>
+                    <li>
+                        Avoid blurry or dark photographs.
+                    </li>
+                    <li>
+                        Ensure proper lighting conditions.
+                    </li>
+                    <li>
+                        Upload only apple leaf or fruit images.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section id="analytics"
+                 class="tab">
+            <div class="section-title">
+                <h2>
+                    📈 Disease Analytics
+                </h2>
+                <p>
+                    Static visualization of disease distribution.
+                </p>
+            </div>
+            <div class="chart-card">
+                <canvas id="chart">
+                </canvas>
+            </div>
+        </section>
+        <section id="info"
+                 class="tab">
+            <div class="section-title">
+                <h2>
+                    📚 Disease Knowledge Panel
+                </h2>
+                <p>
+                    Learn about common apple diseases and prevention methods.
+                </p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>
+                        🍏 Apple Scab
+                    </h3>
+                    <p>
+                        <strong>Symptoms:</strong>
+                        Dark olive-green spots on leaves and fruit.
+                    </p>
+                    <p>
+                        <strong>Treatment:</strong>
+                        Apply fungicide sprays and remove infected parts.
+                    </p>
+                    <p>
+                        <strong>Prevention:</strong>
+                        Improve air circulation and clean fallen leaves.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>
+                        🍎 Rot Apple
+                    </h3>
+                    <p>
+                        <strong>Symptoms:</strong>
+                        Brown soft decay on fruits.
+                    </p>
+                    <p>
+                        <strong>Treatment:</strong>
+                        Remove infected fruits immediately.
+                    </p>
+                    <p>
+                        <strong>Prevention:</strong>
+                        Maintain proper storage and orchard hygiene.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>
+                        🍂 Blotch Apple
+                    </h3>
+                    <p>
+                        <strong>Symptoms:</strong>
+                        Dark irregular blotches on leaves and fruit.
+                    </p>
+                    <p>
+                        <strong>Treatment:</strong>
+                        Use recommended fungicides.
+                    </p>
+                    <p>
+                        <strong>Prevention:</strong>
+                        Regular orchard inspection and sanitation.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>
+                        🍏 Healthy Apple
+                    </h3>
+                    <p>
+                        <strong>Signs:</strong>
+                        Fresh green leaves and healthy fruit surface.
+                    </p>
+                    <p>
+                        <strong>Care:</strong>
+                        Proper watering and nutrient management.
+                    </p>
+                    <p>
+                        <strong>Prevention:</strong>
+                        Routine monitoring and timely pruning.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <p>
+                ⚠ Disclaimer:
+                This AI-based disease prediction system is intended
+                for educational and decision-support purposes only.
+                Predictions may not always be accurate.
+                Please consult agricultural experts before making
+                treatment decisions.
+            </p>
+        </footer>
+    </main>
+</div>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Custom JavaScript -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
